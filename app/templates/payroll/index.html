@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>Payroll Management</h2>
+        <a href="{{ url_for('payroll.generate') }}" class="btn btn-primary">+ Generate Payroll</a>
+    </div>
+
+    <!-- Payroll Table -->
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Month/Year</th>
+                    <th>Basic Salary</th>
+                    <th>Net Salary</th>
+                    <th>Payment Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payrolls %}
+                <tr>
+                    <td>
+                        <span class="font-bold">{{ p.first_name }} {{ p.last_name }}</span><br>
+                        <small class="text-light">{{ p.emp_id }}</small>
+                    </td>
+                    <td>{{ p.month_year }}</td>
+                    <td>${{ p.basic_salary }}</td>
+                    <td class="font-bold text-success">${{ p.net_salary }}</td>
+                    <td>{{ p.payment_date.strftime('%b %d, %Y') }}</td>
+                    <td class="action-buttons">
+                        <a href="{{ url_for('payroll.view_slip', id=p.id) }}" class="btn-icon view" title="View Payslip">📄</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No payroll records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

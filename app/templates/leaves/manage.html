@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>Manage Leave Applications</h2>
+        <p>Review and take action on employee leave requests.</p>
+    </div>
+
+    <!-- Leaves Table -->
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Leave Type</th>
+                    <th>Dates</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td>
+                        <span class="font-bold">{{ leave.first_name }} {{ leave.last_name }}</span><br>
+                        <small class="text-light">{{ leave.emp_id }}</small>
+                    </td>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>
+                        {{ leave.start_date.strftime('%b %d, %Y') }} to <br>
+                        {{ leave.end_date.strftime('%b %d, %Y') }}
+                    </td>
+                    <td>{{ leave.reason[:30] }}{% if leave.reason|length > 30 %}...{% endif %}</td>
+                    <td>
+                        <span class="badge 
+                            {% if leave.status == 'Approved' %}badge-completed
+                            {% elif leave.status == 'Rejected' %}badge-planning
+                            {% else %}badge-hold{% endif %}">
+                            {{ leave.status }}
+                        </span>
+                    </td>
+                    <td class="action-buttons">
+                        {% if leave.status == 'Pending' %}
+                            <form action="{{ url_for('leave.action', id=leave.id) }}" method="POST" class="inline-form">
+                                <input type="hidden" name="status" value="Approved">
+                                <button type="submit" class="btn-icon" title="Approve" style="color: var(--success);">✅</button>
+                            </form>
+                            <form action="{{ url_for('leave.action', id=leave.id) }}" method="POST" class="inline-form">
+                                <input type="hidden" name="status" value="Rejected">
+                                <button type="submit" class="btn-icon" title="Reject" style="color: var(--danger);">❌</button>
+                            </form>
+                        {% else %}
+                            <span class="text-light">Action taken</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No leave applications found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

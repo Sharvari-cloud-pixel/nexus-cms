@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>Welcome, {{ session.get('name') }}!</h2>
+        {% if role == 'admin' %}
+            <p>Here is the overview of the company operations today.</p>
+        {% else %}
+            <p>Welcome to your employee portal.</p>
+        {% endif %}
+    </div>
+
+    <div class="stats-grid">
+        {% if role == 'admin' %}
+            <!-- ADMIN STATS -->
+            <div class="stat-card">
+                <div class="stat-icon employees-icon">👥</div>
+                <div class="stat-info">
+                    <h3>Total Employees</h3>
+                    <p class="stat-number">{{ total_employees }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon departments-icon">🏢</div>
+                <div class="stat-info">
+                    <h3>Departments</h3>
+                    <p class="stat-number">{{ total_departments }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon projects-icon">🚀</div>
+                <div class="stat-info">
+                    <h3>Active Projects</h3>
+                    <p class="stat-number">{{ active_projects }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon leave-icon">📅</div>
+                <div class="stat-info">
+                    <h3>Pending Leaves</h3>
+                    <p class="stat-number">{{ pending_leaves }}</p>
+                </div>
+            </div>
+            
+        {% else %}
+            <!-- EMPLOYEE STATS -->
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--primary-color);">🕒</div>
+                <div class="stat-info">
+                    <h3>Attendance Today</h3>
+                    <p class="font-bold" style="font-size: 1.1rem; color: var(--text-dark); margin-top: 0.5rem;">{{ attendance_status }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon projects-icon">🚀</div>
+                <div class="stat-info">
+                    <h3>My Active Projects</h3>
+                    <p class="stat-number">{{ my_active_projects }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon leave-icon">📅</div>
+                <div class="stat-info">
+                    <h3>Pending Leaves</h3>
+                    <p class="stat-number">{{ my_pending_leaves }}</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="color: var(--success);">💰</div>
+                <div class="stat-info">
+                    <h3>Latest Net Salary</h3>
+                    <p class="stat-number">${{ last_net_salary }}</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="dashboard-content-grid">
+        <div class="dashboard-panel">
+            <h3>Recent Activities</h3>
+            <ul class="activity-list">
+                <li class="activity-item">
+                    <span class="activity-time">Just now</span>
+                    <p>You logged into the system.</p>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="dashboard-panel">
+            <h3>Quick Actions</h3>
+            <div class="quick-actions">
+                {% if role == 'admin' %}
+                    <a href="{{ url_for('employee.add') }}" class="btn btn-primary">Add Employee</a>
+                    <a href="{{ url_for('project.add') }}" class="btn btn-outline">New Project</a>
+                    <a href="{{ url_for('payroll.generate') }}" class="btn btn-outline">Process Payroll</a>
+                {% else %}
+                    <a href="{{ url_for('attendance.mark') }}" class="btn btn-primary">Mark Attendance</a>
+                    <a href="{{ url_for('leave.apply') }}" class="btn btn-outline">Apply for Leave</a>
+                    <a href="{{ url_for('payroll.my_slips') }}" class="btn btn-outline">View Payslips</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

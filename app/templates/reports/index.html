@@ -1,0 +1,122 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- Include Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="page-container">
+    <div class="page-header">
+        <h2>Company Reports & Analytics</h2>
+        <p>Insights into company operations and workforce.</p>
+    </div>
+
+    <!-- KPI Summary Cards -->
+    <div class="stats-grid">
+        <div class="stat-card" style="border-top: 4px solid var(--primary-color);">
+            <div class="stat-info">
+                <h3>Total Employees</h3>
+                <p class="stat-number">{{ total_employees }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-top: 4px solid var(--success);">
+            <div class="stat-info">
+                <h3>Total Departments</h3>
+                <p class="stat-number">{{ total_departments }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card" style="border-top: 4px solid #f59e0b;">
+            <div class="stat-info">
+                <h3>Total Payroll Disbursed</h3>
+                <p class="stat-number">${{ total_payroll }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+        
+        <!-- Department Distribution Chart -->
+        <div class="dashboard-panel">
+            <h3>Employees by Department</h3>
+            <canvas id="deptChart"></canvas>
+        </div>
+        
+        <!-- Project Status Chart -->
+        <div class="dashboard-panel">
+            <h3>Project Status Breakdown</h3>
+            <canvas id="projectChart"></canvas>
+        </div>
+        
+    </div>
+</div>
+
+<script>
+    // Parse the JSON data passed from Flask
+    const deptLabels = JSON.parse('{{ dept_labels | safe }}');
+    const deptData = JSON.parse('{{ dept_data | safe }}');
+    
+    const projLabels = JSON.parse('{{ proj_labels | safe }}');
+    const projData = JSON.parse('{{ proj_data | safe }}');
+
+    // Chart.js Configuration for Department Distribution (Bar Chart)
+    const ctxDept = document.getElementById('deptChart').getContext('2d');
+    new Chart(ctxDept, {
+        type: 'bar',
+        data: {
+            labels: deptLabels,
+            datasets: [{
+                label: 'Number of Employees',
+                data: deptData,
+                backgroundColor: 'rgba(99, 102, 241, 0.6)',
+                borderColor: 'rgba(99, 102, 241, 1)',
+                borderWidth: 1,
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 } // Since employee counts are integers
+                }
+            }
+        }
+    });
+
+    // Chart.js Configuration for Project Status (Doughnut Chart)
+    const ctxProj = document.getElementById('projectChart').getContext('2d');
+    new Chart(ctxProj, {
+        type: 'doughnut',
+        data: {
+            labels: projLabels,
+            datasets: [{
+                data: projData,
+                backgroundColor: [
+                    '#fef3c7', // Planning
+                    '#dbeafe', // In Progress
+                    '#d1fae5', // Completed
+                    '#f3f4f6'  // On Hold
+                ],
+                borderColor: [
+                    '#d97706',
+                    '#2563eb',
+                    '#059669',
+                    '#4b5563'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

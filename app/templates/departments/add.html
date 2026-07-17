@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container flex-center">
+    <div class="form-card">
+        <div class="form-header">
+            <h2>Add New Department</h2>
+            <p>Create a new department in the company.</p>
+        </div>
+        
+        <form action="{{ url_for('department.add') }}" method="POST">
+            <div class="form-group">
+                <label for="name">Department Name <span class="text-danger">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="e.g., Human Resources">
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" placeholder="Brief description of the department's role"></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <a href="{{ url_for('department.index') }}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Department</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

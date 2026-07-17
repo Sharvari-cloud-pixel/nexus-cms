@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Company Management System{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a href="{{ url_for('auth.home') }}" class="nav-brand">
+            Nexus CMS
+            {% if session.get('role') == 'admin' %}
+                <span style="font-size: 0.8rem; background: var(--primary-color); color: white; padding: 2px 6px; border-radius: 4px; margin-left: 5px; vertical-align: middle;">ADMIN</span>
+            {% elif session.get('role') == 'employee' %}
+                <span style="font-size: 0.8rem; background: var(--success); color: white; padding: 2px 6px; border-radius: 4px; margin-left: 5px; vertical-align: middle;">EMPLOYEE</span>
+            {% endif %}
+        </a>
+        <div class="nav-links">
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('dashboard.index') }}" class="nav-link">Dashboard</a>
+                {% if session.get('role') == 'admin' %}
+                    <a href="{{ url_for('department.index') }}" class="nav-link">Departments</a>
+                    <a href="{{ url_for('employee.index') }}" class="nav-link">Employees</a>
+                    <a href="{{ url_for('project.index') }}" class="nav-link">Projects</a>
+                    <a href="{{ url_for('attendance.index') }}" class="nav-link">Attendance</a>
+                    <a href="{{ url_for('leave.manage') }}" class="nav-link">Leaves</a>
+                    <a href="{{ url_for('payroll.index') }}" class="nav-link">Payroll</a>
+                    <a href="{{ url_for('report.index') }}" class="nav-link">Reports</a>
+                {% else %}
+                    <a href="{{ url_for('project.my_projects') }}" class="nav-link">Projects</a>
+                    <a href="{{ url_for('attendance.mark') }}" class="nav-link">Attendance</a>
+                    <a href="{{ url_for('leave.my_leaves') }}" class="nav-link">Leaves</a>
+                    <a href="{{ url_for('payroll.my_slips') }}" class="nav-link">Payslips</a>
+                {% endif %}
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline">Logout</a>
+            {% else %}
+                <a href="{{ url_for('auth.home') }}" class="nav-link">Home</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-outline">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Flash Messages Container -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content Area -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Global JavaScript File -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

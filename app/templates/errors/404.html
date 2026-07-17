@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container flex-center">
+    <div class="form-card" style="text-align: center;">
+        <h1 style="font-size: 5rem; color: var(--primary-color); margin-bottom: 1rem;">404</h1>
+        <h2 style="margin-bottom: 1rem;">Page Not Found</h2>
+        <p class="text-light" style="margin-bottom: 2rem;">Oops! The page you are looking for does not exist or has been moved.</p>
+        
+        <a href="{{ url_for('auth.home') }}" class="btn btn-primary">Return to Home</a>
+    </div>
+</div>
+{% endblock %}

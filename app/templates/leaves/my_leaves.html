@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>My Leave Applications</h2>
+        <a href="{{ url_for('leave.apply') }}" class="btn btn-primary">+ Apply for Leave</a>
+    </div>
+
+    <!-- Leaves Table -->
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Leave Type</th>
+                    <th>Dates</th>
+                    <th>Reason</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td class="font-bold">{{ leave.leave_type }}</td>
+                    <td>
+                        {{ leave.start_date.strftime('%b %d, %Y') }} to 
+                        {{ leave.end_date.strftime('%b %d, %Y') }}
+                    </td>
+                    <td>{{ leave.reason[:30] }}{% if leave.reason|length > 30 %}...{% endif %}</td>
+                    <td>{{ leave.created_at.strftime('%b %d, %Y') }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if leave.status == 'Approved' %}badge-completed
+                            {% elif leave.status == 'Rejected' %}badge-planning
+                            {% else %}badge-hold{% endif %}">
+                            {{ leave.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">You have no leave history.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

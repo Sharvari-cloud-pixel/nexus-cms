@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>Project Management</h2>
+        <a href="{{ url_for('project.add') }}" class="btn btn-primary">+ Create Project</a>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar-container">
+        <form action="{{ url_for('project.index') }}" method="GET" class="search-form">
+            <input type="text" name="search" placeholder="Search projects by title..." value="{{ search_query }}">
+            <button type="submit" class="btn btn-primary">Search</button>
+            {% if search_query %}
+                <a href="{{ url_for('project.index') }}" class="btn btn-outline">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Projects Table -->
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Project Title</th>
+                    <th>Status</th>
+                    <th>Timeline</th>
+                    <th>Team Size</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for proj in projects %}
+                <tr>
+                    <td>{{ proj.id }}</td>
+                    <td class="font-bold">{{ proj.title }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if proj.status == 'Planning' %}badge-planning
+                            {% elif proj.status == 'In Progress' %}badge-progress
+                            {% elif proj.status == 'Completed' %}badge-completed
+                            {% else %}badge-hold{% endif %}">
+                            {{ proj.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <small>
+                            {{ proj.start_date.strftime('%b %d, %Y') if proj.start_date else 'TBD' }} - 
+                            {{ proj.end_date.strftime('%b %d, %Y') if proj.end_date else 'TBD' }}
+                        </small>
+                    </td>
+                    <td>{{ proj.assigned_count }} employees</td>
+                    <td class="action-buttons">
+                        <a href="{{ url_for('project.assign', id=proj.id) }}" class="btn-icon assign" title="Assign Team">👥</a>
+                        <a href="{{ url_for('project.edit', id=proj.id) }}" class="btn-icon edit" title="Edit">✏️</a>
+                        <form action="{{ url_for('project.delete', id=proj.id) }}" method="POST" class="inline-form" onsubmit="return confirm('Are you sure you want to delete this project?');">
+                            <button type="submit" class="btn-icon delete" title="Delete">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No projects found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

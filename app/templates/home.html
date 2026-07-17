@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Manage Your Company<br>Like Never Before.</h1>
+        <p class="hero-subtitle">
+            A comprehensive, secure, and modern management system. 
+            Handle employees, payroll, attendance, and projects all in one unified dashboard.
+        </p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Get Started</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

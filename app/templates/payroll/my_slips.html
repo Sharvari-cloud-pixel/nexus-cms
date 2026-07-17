@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>My Payslips</h2>
+        <p>View and download your salary slips.</p>
+    </div>
+
+    <!-- Payroll Table -->
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Month/Year</th>
+                    <th>Basic Salary</th>
+                    <th>Net Salary</th>
+                    <th>Payment Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payrolls %}
+                <tr>
+                    <td class="font-bold">{{ p.month_year }}</td>
+                    <td>${{ p.basic_salary }}</td>
+                    <td class="font-bold text-success">${{ p.net_salary }}</td>
+                    <td>{{ p.payment_date.strftime('%b %d, %Y') }}</td>
+                    <td class="action-buttons">
+                        <a href="{{ url_for('payroll.view_slip', id=p.id) }}" class="btn btn-outline" style="padding: 0.5rem;">View Slip</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No payslips found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

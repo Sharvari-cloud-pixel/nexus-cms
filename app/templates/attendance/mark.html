@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container flex-center">
+    <div class="form-card text-center" style="max-width: 500px;">
+        <div class="form-header">
+            <h2>Mark Attendance</h2>
+            <p>Today is: <strong><span id="current-date"></span></strong></p>
+            <h1 id="current-time" style="font-size: 3rem; margin: 1rem 0; color: var(--primary-color);"></h1>
+        </div>
+        
+        <div class="attendance-status" style="margin-bottom: 2rem; padding: 1rem; background: var(--background-light); border-radius: 8px;">
+            {% if not record %}
+                <p>Status: <span class="badge badge-hold">Not Punched In</span></p>
+            {% elif record and not record.time_out %}
+                <p>Status: <span class="badge badge-employee">Punched In</span> at {{ record.time_in }}</p>
+            {% else %}
+                <p>Status: <span class="badge badge-admin">Completed</span></p>
+                <p><small>In: {{ record.time_in }} | Out: {{ record.time_out }}</small></p>
+            {% endif %}
+        </div>
+        
+        <form action="{{ url_for('attendance.mark') }}" method="POST">
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button type="submit" name="action" value="punch_in" class="btn btn-primary" style="flex: 1; padding: 1rem; font-size: 1.1rem;" 
+                        {% if record %}disabled{% endif %}>
+                    🕒 Punch In
+                </button>
+                
+                <button type="submit" name="action" value="punch_out" class="btn btn-outline" style="flex: 1; padding: 1rem; font-size: 1.1rem;"
+                        {% if not record or record.time_out %}disabled{% endif %}>
+                    🚪 Punch Out
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Live clock for the attendance page
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('current-date').textContent = now.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('current-time').textContent = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+    
+    setInterval(updateClock, 1000);
+    updateClock(); // Initial call
+</script>
+{% endblock %}

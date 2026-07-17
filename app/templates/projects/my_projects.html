@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <div>
+            <h2>My Assigned Projects</h2>
+            <p>View all projects you are currently assigned to</p>
+        </div>
+    </div>
+
+    {% if projects %}
+    <div class="stats-grid">
+        {% for project in projects %}
+        <div class="stat-card" style="display: block;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                <h3 style="font-size: 1.2rem; color: var(--text-dark);">{{ project.title }}</h3>
+                {% if project.status == 'Planning' %}
+                    <span class="badge badge-planning">Planning</span>
+                {% elif project.status == 'In Progress' %}
+                    <span class="badge badge-progress">In Progress</span>
+                {% elif project.status == 'Completed' %}
+                    <span class="badge badge-completed">Completed</span>
+                {% else %}
+                    <span class="badge badge-hold">On Hold</span>
+                {% endif %}
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 1rem; font-size: 0.95rem;">
+                {{ project.description }}
+            </p>
+            <div style="font-size: 0.85rem; color: var(--text-light); display: flex; justify-content: space-between;">
+                <span><strong>Assigned:</strong> {{ project.assigned_date.strftime('%b %d, %Y') if project.assigned_date else 'N/A' }}</span>
+                <span><strong>Deadline:</strong> {{ project.end_date.strftime('%b %d, %Y') if project.end_date else 'No Deadline' }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="table-card" style="padding: 3rem; text-align: center;">
+        <h3 style="color: var(--text-light);">You are not assigned to any projects currently.</h3>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

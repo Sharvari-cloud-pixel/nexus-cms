@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-header">
+        <h2>Attendance Records</h2>
+        <p>Viewing records for: <strong>{{ filter_date }}</strong></p>
+    </div>
+
+    <!-- Date Filter -->
+    <div class="search-bar-container">
+        <form action="{{ url_for('attendance.index') }}" method="GET" class="search-form">
+            <input type="date" name="date" value="{{ filter_date }}" required>
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <a href="{{ url_for('attendance.index') }}" class="btn btn-outline">Today</a>
+        </form>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Emp ID</th>
+                    <th>Name</th>
+                    <th>Date</th>
+                    <th>Punch In</th>
+                    <th>Punch Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td class="font-bold">{{ record.emp_id }}</td>
+                    <td>{{ record.first_name }} {{ record.last_name }}</td>
+                    <td>{{ record.date.strftime('%Y-%m-%d') if record.date else '' }}</td>
+                    <td><span class="text-success">{{ record.time_in or '--:--:--' }}</span></td>
+                    <td><span class="text-danger">{{ record.time_out or '--:--:--' }}</span></td>
+                    <td>
+                        <span class="badge 
+                            {% if record.status == 'Present' %}badge-employee
+                            {% elif record.status == 'Absent' %}badge-planning
+                            {% else %}badge-hold{% endif %}">
+                            {{ record.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">No attendance records found for this date.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

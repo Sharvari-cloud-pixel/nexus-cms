@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container flex-center">
+    <div class="form-card">
+        <div class="form-header">
+            <h2>Apply for Leave</h2>
+            <p>Submit your leave request for approval.</p>
+        </div>
+        
+        <form action="{{ url_for('leave.apply') }}" method="POST">
+            <div class="form-group">
+                <label for="leave_type">Leave Type <span class="text-danger">*</span></label>
+                <select id="leave_type" name="leave_type" class="form-select" required>
+                    <option value="Sick Leave">Sick Leave</option>
+                    <option value="Casual Leave">Casual Leave</option>
+                    <option value="Paid Leave">Paid Leave</option>
+                    <option value="Unpaid Leave">Unpaid Leave</option>
+                </select>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="start_date">Start Date <span class="text-danger">*</span></label>
+                    <input type="date" id="start_date" name="start_date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="end_date">End Date <span class="text-danger">*</span></label>
+                    <input type="date" id="end_date" name="end_date" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="reason">Reason <span class="text-danger">*</span></label>
+                <textarea id="reason" name="reason" rows="4" required placeholder="Please provide a brief reason for your leave..."></textarea>
+            </div>
+            
+            <div class="form-actions">
+                <a href="{{ url_for('leave.my_leaves') }}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary">Submit Application</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

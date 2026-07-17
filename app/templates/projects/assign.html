@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-container flex-center">
+    <div class="form-card" style="max-width: 800px;">
+        <div class="form-header">
+            <h2>Assign Team to Project</h2>
+            <p>Select employees to work on: <strong>{{ project.title }}</strong></p>
+        </div>
+        
+        <form action="{{ url_for('project.assign', id=project.id) }}" method="POST">
+            
+            <div class="assignment-grid">
+                {% for emp in all_employees %}
+                <label class="employee-checkbox-card">
+                    <input type="checkbox" name="employee_ids" value="{{ emp.id }}" 
+                           {% if emp.id in assigned_ids %}checked{% endif %}>
+                    <div class="emp-details">
+                        <span class="emp-name">{{ emp.first_name }} {{ emp.last_name }}</span>
+                        <span class="emp-role">{{ emp.emp_id }} | {{ emp.role|capitalize }}</span>
+                    </div>
+                </label>
+                {% else %}
+                <p>No employees available to assign.</p>
+                {% endfor %}
+            </div>
+            
+            <div class="form-actions">
+                <a href="{{ url_for('project.index') }}" class="btn btn-outline">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Assignments</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
